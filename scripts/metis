@@ -8,7 +8,7 @@ usage() {
   echo "       metis sync"
   echo "       metis backup"
   echo "       metis vaultling"
-  echo "       metis update <system|docker [container]>"
+  echo "       metis update <system|docker [container]|tailscale>"
   echo "       metis prune"
   echo "       metis init"
   exit 1
@@ -53,6 +53,7 @@ logs() {
 update() {
   case "$1" in
     system) sudo apt update && sudo apt full-upgrade -y ;;
+    tailscale) sudo tailscale update ;;
     docker)
       docker compose -f "$COMPOSE_DIR/docker-compose.yaml" pull ${2:+"$2"} &&
         docker compose -f "$COMPOSE_DIR/docker-compose.yaml" up -d ${2:+"$2"}

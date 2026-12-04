@@ -43,6 +43,7 @@ metis backup              # Run restic backups (samba, homeassistant, vaultwarde
 metis vaultling           # Run Vaultling (Obsidian vault processor)
 metis update system       # Upgrade system packages with apt
 metis update docker [container]   # Pull newer images and recreate containers (all if none given)
+metis update tailscale    # Update Tailscale
 metis prune               # List containers, then ask before removing all unused Docker images
 metis init                # Bootstrap a fresh Raspberry Pi
 ```
